@@ -1,0 +1,74 @@
+## TARDIS - Prédiction des retards SNCF
+
+Analyse et prédiction des retards ferroviaires SNCF avec dashbord interactif.
+
+
+## structure du projet  
+
+B-DAT-200-NAN-2-1-tardis-2/
+├── project_dataset.csv        # Dataset source 
+├── tardis_eda.ipynb           # Nettoyage, EDA et visualisations
+├── tardis_model.ipynb         # Entraînement et évaluation du modèle
+├── tardis_dashboard.py        # Dashboard Streamlit interactif
+├── cleaned_dataset.csv        # Généré par tardis_eda.ipynb
+├── model.joblib               # Généré par tardis_model.ipynb
+├── encoders.joblib            # Généré par tardis_model.ipynb
+├── feature_names.joblib       # Généré par tardis_model.ipynb
+├── requirements.txt
+└── README
+
+
+## Installation
+
+### Environnement virtuel
+**bash**
+1- créer et activer le venv
+python3 -m venv tardis-env        
+source tardis-env/bin/activate        linux et macOS
+
+tardis-env\Scripts\activate           windows
+
+2- installer les dépendances 
+pip install -r requirement.txt
+
+
+## utilisation 
+
+### Etape 1 - EDA & Nettoyage 
+Ouvrir et exécuter **`tardis_eda.ipynb`** dans Jupyter.
+jupyter notebook tardis_eda.ipynb      **bash**
+ce notebook génère le fichier `cleaned_dataset.csv`
+
+### Etape 2 - Model ML
+Ouvrir et exécuter **`tardis_model.ipynb`**.
+jupyter notebook tardis_model.ipynb     **bash**
+Ce notebook génère `model.joblib`, `encoders.joblib` et `feature_names.joblib`.
+
+### Etape 3 - Dashbord streamlit
+streamlit run tardis_dashboard.py       **bash**
+L'application s'ouvre automatiquement sur `http://localhost:8501`.
+
+
+## Fonctionnalité du dashbord 
+- **KPIs** : retard moyen, taux de ponctualité, circulations totales, annulations
+- **Distribution des retards** : histogramme + répartition des causes
+- **Évolution temporelle** : courbe mensuelle + saisonnalité
+- **Top gares** : classement interactif des gares les plus en retard
+- **Prédiction** : formulaire pour estimer le retard d'un trajet
+
+
+## Modèle utilisé
+**Random Forest** (scikit-learn)
+- Variable cible : retard moyen à l'arrivée (minutes)
+- Features : gare de départ/arrivée, mois, année, durée, causes de retard, service
+- Évalué avec RMSE, MAE et R²
+
+
+## Dépendances
+Voir `requirements.txt`. Principales librairies :
+- `pandas`, `numpy` — manipulation des données
+- `matplotlib`, `seaborn` — visualisations
+- `scikit-learn` — modèle ML
+- `streamlit` — dashboard web
+- `joblib` — sauvegarde du modèle
+- `ruff` — formatage du code
